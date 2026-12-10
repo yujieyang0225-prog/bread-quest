@@ -1,0 +1,9 @@
+# Daily web-search sweep: your AI runs `per_day` of these queries with its web search, rotating through the list.
+# Results are leads until the employer's own page confirms them.
+per_day = 6
+
+[[queries]]
+id = "ats-greenhouse"
+group = "ats"
+query = "\"Working Student\" OR Intern Your City"
+domains = ["job-boards.greenhouse.io", "boards.greenhouse.io"]

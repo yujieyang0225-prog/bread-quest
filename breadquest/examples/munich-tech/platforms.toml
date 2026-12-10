@@ -1,0 +1,67 @@
+# Job-platform scan.
+# The agent opens each search URL below in a browser, reads the result list and records
+# every plausible working-student / internship title with `sweep add-batch --query-id <id>`.
+# Results are leads ("board only") until the employer's own page confirms them, like the web-search sweep.
+#
+# Rules: use only a session the candidate signed in to themselves; never sign in, never type a
+# password; read list pages at human pace (one page per URL, no paging scripts); a login wall or captcha is a
+# coverage gap (`sweep log --error`), never something to get around.
+#
+# id        stable name; hits are stored as source "websearch:<id>" so audit/outcomes treat them like the sweep
+# platform  linkedin | stepstone | indeed | xing
+# url       the search, newest first, last ~3 days where the platform supports it (dedup handles overlap)
+
+[[searches]]
+id = "platform-linkedin-hw"
+platform = "linkedin"
+url = "https://www.linkedin.com/jobs/search/?keywords=(Werkstudent%20OR%20%22Working%20Student%22%20OR%20Praktikum%20OR%20Internship)%20AND%20(Embedded%20OR%20Robotik%20OR%20Robotics%20OR%20Hardware%20OR%20Elektrotechnik%20OR%20Firmware)&geoId=100477049&distance=25&f_TPR=r259200&sortBy=DD"
+
+[[searches]]
+id = "platform-linkedin-sw"
+platform = "linkedin"
+url = "https://www.linkedin.com/jobs/search/?keywords=(Werkstudent%20OR%20%22Working%20Student%22%20OR%20Praktikum%20OR%20Internship)%20AND%20(Software%20OR%20Python%20OR%20Data%20OR%20KI%20OR%20AI%20OR%20%22Machine%20Learning%22)&geoId=100477049&distance=25&f_TPR=r259200&sortBy=DD"
+
+[[searches]]
+id = "platform-stepstone-embedded"
+platform = "stepstone"
+url = "https://www.stepstone.de/jobs/werkstudent-embedded/in-muenchen?radius=30&ag=age_7&sort=2"
+
+[[searches]]
+id = "platform-stepstone-robotik"
+platform = "stepstone"
+url = "https://www.stepstone.de/jobs/werkstudent-robotik/in-muenchen?radius=30&ag=age_7&sort=2"
+
+[[searches]]
+id = "platform-stepstone-software"
+platform = "stepstone"
+url = "https://www.stepstone.de/jobs/werkstudent-software/in-muenchen?radius=30&ag=age_7&sort=2"
+
+[[searches]]
+id = "platform-stepstone-praktikum"
+platform = "stepstone"
+url = "https://www.stepstone.de/jobs/praktikum-elektrotechnik/in-muenchen?radius=30&ag=age_7&sort=2"
+
+[[searches]]
+id = "platform-indeed-embedded"
+platform = "indeed"
+url = "https://de.indeed.com/jobs?q=Werkstudent+Embedded&l=M%C3%BCnchen&radius=25&fromage=3&sort=date"
+
+[[searches]]
+id = "platform-indeed-robotik"
+platform = "indeed"
+url = "https://de.indeed.com/jobs?q=Werkstudent+Robotik&l=M%C3%BCnchen&radius=25&fromage=3&sort=date"
+
+[[searches]]
+id = "platform-indeed-software"
+platform = "indeed"
+url = "https://de.indeed.com/jobs?q=Werkstudent+Software&l=M%C3%BCnchen&radius=25&fromage=3&sort=date"
+
+[[searches]]
+id = "platform-xing-tech"
+platform = "xing"
+url = "https://www.xing.com/jobs/search?keywords=Werkstudent%20Embedded%20Robotik%20Software&location=M%C3%BCnchen&radius=20&sort=date"
+
+[[searches]]
+id = "platform-xing-praktikum"
+platform = "xing"
+url = "https://www.xing.com/jobs/search?keywords=Praktikum%20Ingenieur%20Informatik&location=M%C3%BCnchen&radius=20&sort=date"

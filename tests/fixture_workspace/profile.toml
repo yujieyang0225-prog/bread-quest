@@ -1,0 +1,17 @@
+# Fictional candidate used by the tests. Not a real person.
+[candidate]
+name = "Alex Example"
+email = "alex.example@example.com"
+file_name = "Alex Example"
+languages = ["English (C1)", "German (B2)"]
+
+[search]
+categories = ["working_student", "internship", "research_assistant"]
+max_hours_per_week = 20
+
+[retired_names]
+"\\bOldHack\\b" = "Example Hackathon 2026"
+
+[paths]
+config = "../../breadquest/examples/munich-tech"
+db = "data/jobs.db"

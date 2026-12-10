@@ -1,0 +1,16 @@
+# Personal data never goes into the repo. Patterns start with / so they match only at the repo root,
+# not breadquest/templates/workspace/ (the blank templates every new user needs).
+/workspace/
+/output/
+/applications/
+*.db
+.env
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+build/
+dist/
+tests/fixture_workspace/data/
+tests/fixture_workspace/output/
+tests/fixture_workspace/applications/

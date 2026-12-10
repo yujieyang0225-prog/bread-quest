@@ -1,0 +1,791 @@
+# Sources for the daily run. Add an employer by appending an [[employers]] block.
+# Every source here is a public endpoint that needs no login. Do not add logged-in or
+# anti-bot-protected sites (LinkedIn, StepStone, Indeed); the daily agent covers those through
+# web search results only.
+
+[search]
+# Munich + S-Bahn suburbs. Places within radius_km that are not listed here are kept but flagged "check commute".
+area_label = "Munich and S-Bahn suburbs"
+home = [48.137, 11.575]
+radius_km = 40
+home_names = ["München", "Munich", "Muenchen", "München Area", "Munich Area"]
+commute_towns = [
+  "Garching", "Unterföhring", "Ismaning", "Hallbergmoos", "Flughafen München", "Freising", "Neufahrn",
+  "Eching", "Unterschleißheim", "Oberschleißheim", "Neuherberg", "Dachau", "Karlsfeld", "Petershausen",
+  "Fürstenfeldbruck", "Germering", "Puchheim", "Gröbenzell", "Olching", "Maisach", "Eichenau",
+  "Gilching", "Weßling", "Wessling", "Oberpfaffenhofen", "Seefeld", "Herrsching", "Starnberg", "Gauting",
+  "Planegg", "Martinsried", "Gräfelfing", "Krailling", "Tutzing", "Pullach", "Baierbrunn",
+  "Wolfratshausen", "Icking", "Unterhaching", "Taufkirchen", "Ottobrunn", "Neubiberg", "Hohenbrunn",
+  "Höhenkirchen-Siegertsbrunn", "Aying", "Holzkirchen", "Otterfing", "Sauerlach", "Oberhaching",
+  "Haar", "Vaterstetten", "Baldham", "Zorneding", "Grafing", "Ebersberg", "Kirchseeon", "Poing",
+  "Markt Schwaben", "Erding", "Feldkirchen", "Heimstetten", "Kirchheim", "Aschheim", "Parsdorf",
+  "Grasbrunn", "Putzbrunn", "Brunnthal", "Riemerling",
+  "Freiham",  # Munich district (S8); Arthrex Germany HQ
+]
+fresh_days = 2      # "new" = employer/board date within 48 h
+recent_days = 7     # second tier
+
+# Bundesagentur für Arbeit job search (public client key documented by bundesAPI/jobsuche-api).
+[ba]
+endpoint = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs"
+api_key = "jobboerse-jobsuche"
+wo = "München"
+umkreis = 40
+size = 100
+queries = [
+  # engineering lane
+  "Werkstudent Embedded", "Werkstudent Firmware", "Werkstudent Software", "Werkstudent Elektrotechnik",
+  "Werkstudent Test", "Werkstudent Validierung", "Werkstudent Verifikation", "Werkstudent Hardware-in-the-Loop",
+  "Werkstudent Messtechnik", "Werkstudent Sensor", "Werkstudent Robotik", "Werkstudent Automatisierung",
+  "Werkstudent Regelungstechnik", "Werkstudent Mechatronik", "Werkstudent Medizintechnik", "Werkstudent Python",
+  "Working Student Embedded", "Working Student Software", "Working Student Robotics", "Working Student Test",
+  "Studentische Hilfskraft", "Studentische Aushilfe", "Praktikum Embedded", "Praktikum Robotik",
+  "Praktikum Software Entwicklung", "Praktikum Elektrotechnik", "Internship Embedded", "Internship Robotics",
+  # AI & data lane
+  "Werkstudent KI", "Werkstudent Künstliche Intelligenz", "Werkstudent Generative AI", "Werkstudent Data",
+  "Werkstudent Datenanalyse", "Werkstudent Machine Learning", "Working Student AI", "Working Student Data",
+  "Working Student Machine Learning", "Praktikum KI", "Internship AI", "Internship Data Science",
+  # controls/signal processing/semiconductors/medtech/automotive)
+  "Werkstudent Informatik", "Werkstudent Softwareentwicklung", "Werkstudent Elektronik", "Werkstudent Hardware",
+  "Werkstudent Halbleiter", "Werkstudent Chip", "Werkstudent Leistungselektronik", "Werkstudent Hochfrequenz",
+  "Werkstudent Signalverarbeitung", "Werkstudent Bildverarbeitung", "Werkstudent Computer Vision",
+  "Werkstudent Autonomes Fahren", "Werkstudent Fahrerassistenz", "Werkstudent Automotive", "Werkstudent Fahrzeug",
+  "Werkstudent Luft- und Raumfahrt", "Werkstudent Simulation", "Werkstudent Steuergerät", "Werkstudent IoT",
+  "Werkstudent Cloud", "Werkstudent DevOps", "Werkstudent Batterie", "Werkstudent Energietechnik",
+  "Werkstudent Optik", "Werkstudent Quanten", "Werkstudent Neuro", "Werkstudent Biomedizin", "Werkstudent C++",
+  "Working Student Computer Vision", "Working Student Autonomous Driving", "Working Student Perception",
+  "Working Student Hardware", "Working Student Semiconductor", "Working Student Firmware",
+  "Working Student Signal Processing", "Working Student Control", "Working Student Medical",
+  "Working Student Automotive", "Working Student Simulation", "Working Student Cloud",
+  "Praktikum Hardware", "Praktikum Halbleiter", "Praktikum Medizintechnik", "Praktikum Automotive",
+  "Praktikum Regelungstechnik", "Praktikum Signalverarbeitung", "Praktikum Machine Learning",
+  "Praktikum Computer Vision", "Praktikum Data Science", "Praktikum Informatik", "Praktikum Autonomes Fahren",
+  "Internship Software", "Internship Hardware", "Internship Computer Vision", "Internship Autonomous",
+  "Internship Semiconductor", "Internship Machine Learning", "Internship Automotive",
+  # medical-device lane
+  "Werkstudent Medizinprodukte", "Werkstudent Medizingeräte", "Werkstudent Medizintechnik Software",
+  "Working Student Medical Device", "Working Student MedTech",
+]
+
+# Employer feeds. kind = recruitee | greenhouse | ashby | personio | smartrecruiters | workday | bamboohr | dlr_rss | rexx
+#   | lever | eightfold (Infineon) | rohde_schwarz | successfactors (SAP Career Site Builder JSON search)
+# SAP SuccessFactors RSS (dlr_rss) returns only 20 items per search unless the URL has `rows=200`.
+# `complete = true` means the feed lists ALL the employer's open jobs, so a tracked job that
+# disappears from it is logged as removed. Search-style feeds are never complete.
+# `strict_titles = true`: screen titles like a job board (a student title without a technical field word is dropped)
+# instead of keeping it as a lead to check; for large employers with many non-technical roles (BMW, MTU).
+
+[[employers]]
+name = "Quantum-Systems"
+kind = "recruitee"
+url = "https://career.quantum-systems.com/api/offers/"
+complete = true
+
+[[employers]]
+name = "Airbus"
+kind = "workday"
+url = "https://ag.wd3.myworkdayjobs.com/wday/cxs/ag/Airbus/jobs"
+site = "https://ag.wd3.myworkdayjobs.com/en-US/Airbus"
+search = ["Werkstudent", "Working Student", "Internship", "Praktikum"]
+complete = false
+
+[[employers]]
+name = "Agile Robots"
+kind = "greenhouse"
+board = "agilerobotsse"
+complete = true
+
+[[employers]]
+name = "Celonis"
+kind = "greenhouse"
+board = "celonis"
+complete = true
+
+[[employers]]
+name = "NavVis"
+kind = "greenhouse"
+board = "navvis"
+complete = true
+
+[[employers]]
+name = "KONUX"
+kind = "greenhouse"
+board = "konux"
+complete = true
+
+[[employers]]
+name = "Isar Aerospace"
+kind = "greenhouse"
+board = "isaraerospace"
+complete = true
+
+[[employers]]
+name = "Helsing"
+kind = "greenhouse"
+board = "helsing"
+complete = true
+note = "Defence company"
+
+[[employers]]
+name = "driveblocks"
+kind = "personio"
+slug = "driveblocks"
+complete = true
+
+[[employers]]
+name = "Blickfeld"
+kind = "personio"
+slug = "blickfeld"
+complete = true
+
+[[employers]]
+name = "TWAICE"
+kind = "personio"
+slug = "twaice"
+complete = true
+
+[[employers]]
+name = "Franka Robotics"
+kind = "personio"
+slug = "franka-robotics"
+complete = true
+
+[[employers]]
+name = "Magazino"
+kind = "personio"
+slug = "magazino"
+complete = true
+
+[[employers]]
+name = "OroraTech"
+kind = "personio"
+slug = "ororatech"
+complete = true
+
+[[employers]]
+name = "tado"
+kind = "personio"
+slug = "tado"
+complete = true
+
+[[employers]]
+name = "Renesas"
+kind = "smartrecruiters"
+company = "RenesasElectronics"
+complete = true
+
+[[employers]]
+name = "Bosch"
+kind = "smartrecruiters"
+company = "BoschGroup"
+params = { city = "München" }
+complete = true
+
+[[employers]]
+name = "Continental"
+kind = "smartrecruiters"
+company = "Continental"
+params = { city = "München" }
+complete = true
+
+[[employers]]
+name = "LRE Medical"
+kind = "bamboohr"
+slug = "lre"
+complete = true
+
+[[employers]]
+name = "DLR"
+kind = "dlr_rss"
+url = "https://jobs.dlr.de/services/rss/job/?locale=de_DE&rows=200&keywords="
+search = ["Oberpfaffenhofen Student", "Oberpfaffenhofen studentische", "Oberpfaffenhofen Praktikum", "Oberpfaffenhofen Masterstudent"]
+complete = false
+
+[[employers]]
+name = "DATA MODUL"
+kind = "rexx"
+url = "https://career.data-modul.com/"
+complete = true
+
+# ---- broader company coverage. Each feed was probed that day and answered
+# without login. A feed with no Munich student role today still stays, so new postings are caught.
+
+[[employers]]
+name = "Applied Intuition"
+kind = "ashby"
+board = "applied"
+complete = true
+
+[[employers]]
+name = "The Exploration Company"
+kind = "ashby"
+board = "the-exploration-company"
+complete = true
+
+[[employers]]
+name = "Proxima Fusion"
+kind = "ashby"
+board = "proxima-fusion"
+complete = true
+
+[[employers]]
+name = "RobCo"
+kind = "ashby"
+board = "robco"
+complete = true
+
+[[employers]]
+name = "Tacto"
+kind = "ashby"
+board = "tacto"
+complete = true
+
+[[employers]]
+name = "EGYM"
+kind = "ashby"
+board = "egym"
+complete = true
+
+[[employers]]
+name = "Parloa"
+kind = "ashby"
+board = "parloa"
+complete = true
+
+[[employers]]
+name = "KINEXON"
+kind = "greenhouse"
+board = "kinexon"
+complete = true
+
+[[employers]]
+name = "Marvel Fusion"
+kind = "greenhouse"
+board = "marvelfusion"
+complete = true
+
+[[employers]]
+name = "fortiss"
+kind = "personio"
+slug = "fortiss"
+complete = true
+
+[[employers]]
+name = "Brainlab"
+kind = "smartrecruiters"
+company = "Brainlab"
+complete = true
+
+[[employers]]
+name = "NVIDIA"
+kind = "workday"
+url = "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs"
+site = "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite"
+search = ["Working Student", "Werkstudent", "Intern Germany", "Munich"]
+complete = false
+
+[[employers]]
+name = "Intel"
+kind = "workday"
+url = "https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/External/jobs"
+site = "https://intel.wd1.myworkdayjobs.com/en-US/External"
+search = ["Working Student", "Werkstudent", "Intern Germany", "Munich"]
+complete = false
+
+[[employers]]
+name = "Analog Devices"
+kind = "workday"
+url = "https://analogdevices.wd1.myworkdayjobs.com/wday/cxs/analogdevices/External/jobs"
+site = "https://analogdevices.wd1.myworkdayjobs.com/en-US/External"
+search = ["Working Student", "Intern", "Munich"]
+complete = false
+
+[[employers]]
+name = "NXP"
+kind = "workday"
+url = "https://nxp.wd3.myworkdayjobs.com/wday/cxs/nxp/careers/jobs"
+site = "https://nxp.wd3.myworkdayjobs.com/en-US/careers"
+search = ["Working Student", "Werkstudent", "Intern Germany"]
+complete = false
+
+[[employers]]
+name = "Microchip"
+kind = "workday"
+url = "https://microchiphr.wd5.myworkdayjobs.com/wday/cxs/microchiphr/External/jobs"
+site = "https://microchiphr.wd5.myworkdayjobs.com/en-US/External"
+search = ["Working Student", "Werkstudent", "Intern", "Praktikant"]
+complete = false
+
+[[employers]]
+name = "Munich Electrification"
+kind = "ashby"
+board = "munich-electrification"
+complete = true
+
+[[employers]]
+name = "remberg"
+kind = "ashby"
+board = "remberg"
+complete = true
+
+[[employers]]
+name = "Lio"
+kind = "ashby"
+board = "lio"
+complete = true
+
+[[employers]]
+name = "Bliro"
+kind = "ashby"
+board = "bliro"
+complete = true
+
+[[employers]]
+name = "Angsa Robotics"
+kind = "personio"
+slug = "angsa-robotics"
+complete = true
+
+[[employers]]
+name = "MAN Truck & Bus"
+kind = "dlr_rss"
+url = "https://jobs.man.eu/services/rss/job/?locale=de_DE&rows=200&keywords="
+search = ["Werkstudent", "Praktikum", "Working Student", "Intern"]
+complete = false
+
+[[employers]]
+name = "Canon Production Printing"
+kind = "dlr_rss"
+url = "https://jobs.cpp.canon/services/rss/job/?locale=de_DE&rows=200&keywords="
+search = ["Werkstudent", "Praktikum", "Working Student"]
+city = "Poing"
+complete = false
+
+[[employers]]
+name = "Hoffmann Group"
+kind = "rexx"
+url = "https://career.hoffmann-group.com/stellenangebote.html"
+city = "München"
+complete = true
+
+[[employers]]
+name = "constellr"
+kind = "greenhouse"
+board = "constellrgmbh"
+complete = true
+
+[[employers]]
+name = "ARX Robotics"
+kind = "greenhouse"
+board = "arxroboticsgmbh"
+complete = true
+
+[[employers]]
+name = "Alpine Eagle"
+kind = "greenhouse"
+board = "alpineeagle"
+complete = true
+
+[[employers]]
+name = "Kyrall"
+kind = "ashby"
+board = "kyrall"
+complete = true
+
+[[employers]]
+name = "Workerbase"
+kind = "ashby"
+board = "Workerbase"
+complete = true
+
+[[employers]]
+name = "QuantCo"
+kind = "lever"
+company = "quantco-"
+complete = true
+
+[[employers]]
+name = "Autonomous Teaming"
+kind = "personio"
+slug = "autonomous-teaming"
+complete = true
+
+[[employers]]
+name = "PCS Systemtechnik"
+kind = "personio"
+slug = "pcs-systemtechnik-gmbh"
+complete = true
+
+[[employers]]
+name = "Meierhofer"
+kind = "personio"
+slug = "meierhofer"
+complete = true
+
+[[employers]]
+name = "Porsche eBike Performance"
+kind = "personio"
+slug = "porsche-ep"
+complete = true
+
+[[employers]]
+name = "Technica Engineering"
+kind = "recruitee"
+url = "https://technicaengineeringgmbh.recruitee.com/api/offers/"
+complete = true
+
+[[employers]]
+name = "idealworks"
+kind = "personio"
+slug = "idealworks"
+complete = true
+
+[[employers]]
+name = "Isarsoft"
+kind = "personio"
+slug = "isarsoft"
+complete = true
+
+[[employers]]
+name = "Samsung"
+kind = "workday"
+url = "https://sec.wd3.myworkdayjobs.com/wday/cxs/sec/Samsung_Careers/jobs"
+site = "https://sec.wd3.myworkdayjobs.com/en-US/Samsung_Careers"
+search = ["Working Student", "Werkstudent", "Intern", "Praktikum"]
+complete = false
+
+[[employers]]
+name = "Cartken"
+kind = "personio"
+slug = "cartken"
+complete = true
+
+[[employers]]
+name = "Vesoma"
+kind = "personio"
+slug = "vesoma"
+complete = true
+
+# ---- Infineon and Rohde & Schwarz, until now covered only through the BA feed (a manual
+# check that day found 8 Infineon and 10 R&S Munich student roles the BA feed had missed). Both listings
+# were checked to be complete for Munich student roles before `complete = true` was set.
+
+[[employers]]
+name = "Infineon"
+kind = "eightfold"
+host = "jobs.infineon.com"
+domain = "infineon.com"
+# Every job at these location labels, not only student roles (titles are screened later), so a student role
+# with the wrong "Join as" tag is not missed. "Munich" covers 80 km. "Mch CAMP" is Munich Campeon (Neubiberg),
+# which Eightfold geocodes to South Africa, so it is searched by name and renamed for the area check.
+locations = ["Munich", "Mch CAMP"]
+location_aliases = { "Mch CAMP" = "Munich (Campeon, Neubiberg)" }
+params = { filter_distance = "80" }
+complete = true
+
+[[employers]]
+name = "Rohde & Schwarz"
+kind = "rohde_schwarz"
+# The board's own filter: city Munich (R&S's only Munich-area city), entry level Interns + Working students.
+# The German board lists the same jobs. details = true reads each job page for its posting date.
+url = "https://www.rohde-schwarz.com/uk/career/jobs/career-jobboard_251573.html?filter%5BrsJobsFitsFor%5D%5B%5D=Interns&filter%5BrsJobsFitsFor%5D%5B%5D=Working+students&filter%5BrsCity%5D%5B%5D=Munich"
+details = true
+complete = true
+
+[[employers]]
+name = "Dataleap"
+kind = "ashby"
+board = "Dataleap"
+complete = true
+
+[[employers]]
+name = "Software Defined Automation"
+kind = "personio"
+slug = "sda-software-defined-automation-gmbh"
+complete = true
+
+[[employers]]
+name = "Codesphere"
+kind = "ashby"
+board = "codesphere"
+complete = true
+
+[[employers]]
+name = "sewts"
+kind = "personio"
+slug = "sewts"
+complete = true
+
+[[employers]]
+name = "ImFusion"
+kind = "personio"
+slug = "imfusion"
+complete = true
+
+[[employers]]
+name = "Uncountable"
+kind = "ashby"
+board = "uncountable"
+complete = true
+
+[[employers]]
+name = "HARMAN"
+kind = "workday"
+url = "https://harman.wd3.myworkdayjobs.com/wday/cxs/harman/HARMAN/jobs"
+site = "https://harman.wd3.myworkdayjobs.com/en-US/HARMAN"
+search = ["Working Student", "Werkstudent", "Intern", "Praktikum"]
+complete = false
+
+# BMW's JSON search has no location for most jobs, so BMW uses the RSS search (city is in every item).
+[[employers]]
+name = "BMW Group"
+kind = "dlr_rss"
+url = "https://jobs.bmwgroup.com/services/rss/job/?locale=de_DE&rows=200&keywords="
+search = ["Werkstudent", "Praktikum", "Praktikant"]
+strict_titles = true   # many non-technical roles: drop titles with no technical field word, as for job boards
+complete = false
+
+[[employers]]
+name = "BMW Group"
+kind = "dlr_rss"
+url = "https://jobs.bmwgroup.com/services/rss/job/?locale=en_US&rows=200&keywords="
+search = ["Working Student", "Internship", "Intern"]
+strict_titles = true
+complete = false
+
+[[employers]]
+name = "Giesecke+Devrient"
+kind = "dlr_rss"
+url = "https://careers.gi-de.com/services/rss/job/?locale=de_DE&rows=200&keywords="
+search = ["Werkstudent", "Working Student", "Praktikum", "Intern"]
+complete = false
+
+# Every MTU job whose location is München (all titles; screened later), so the feed is complete there.
+[[employers]]
+name = "MTU Aero Engines"
+kind = "successfactors"
+origin = "https://jobs.mtu.de"
+locales = ["de_DE", "en_US"]
+locations = ["München"]
+strict_titles = true
+complete = true
+
+[[employers]]
+name = "Reverion"
+kind = "personio"
+slug = "reverion"
+complete = true
+
+# SAP SuccessFactors RSS like BMW/MAN; strict titles because many listings are non-technical.
+[[employers]]
+name = "HENSOLDT"
+kind = "dlr_rss"
+url = "https://jobs.hensoldt.net/services/rss/job/?locale=de_DE&rows=200&keywords="
+search = ["Werkstudent", "Praktikum", "Praktikant"]
+strict_titles = true
+complete = false
+
+[[employers]]
+name = "Tensordyne"
+kind = "greenhouse"
+board = "tensordyne"
+complete = true
+
+[[employers]]
+name = "BSI Software"
+kind = "recruitee"
+url = "https://bsisoftware.recruitee.com/api/offers/"
+complete = true
+
+[[employers]]
+name = "Pergolux"
+kind = "ashby"
+board = "pergolux"
+complete = true
+
+[[employers]]
+name = "Intrinsic"
+kind = "greenhouse"
+board = "intrinsicrobotics"
+complete = true
+
+[[employers]]
+name = "Enforto (evo engineering)"
+kind = "personio"
+slug = "evo-engineering-gmbh"
+complete = true
+
+[[employers]]
+name = "BotCraft"
+kind = "personio"
+slug = "botcraft-gmbh"
+complete = true
+
+[[employers]]
+name = "Quantinuum"
+kind = "lever"
+company = "quantinuum"
+complete = true
+region = "eu"
+
+[[employers]]
+name = "FERNRIDE"
+kind = "greenhouse"
+board = "fernride"
+complete = true
+
+[[employers]]
+name = "Hive Robotics"
+kind = "personio"
+slug = "hive-robotics"
+complete = true
+
+[[employers]]
+name = "Manex AI"
+kind = "ashby"
+board = "manex"
+complete = true
+
+[[employers]]
+name = "Clera"
+kind = "ashby"
+board = "Clera"
+complete = true
+
+[[employers]]
+name = "Orbem"
+kind = "ashby"
+board = "orbem"
+complete = true
+
+[[employers]]
+name = "LivaNova"
+kind = "workday"
+url = "https://livanova.wd5.myworkdayjobs.com/wday/cxs/livanova/Search/jobs"
+site = "https://livanova.wd5.myworkdayjobs.com/en-US/Search"
+search = ["Working Student", "Werkstudent", "Intern", "Praktikum"]
+complete = false
+
+[[employers]]
+name = "Hypersonica"
+kind = "lever"
+company = "hypersonica-prod"
+complete = true
+
+[[employers]]
+name = "fruitcore robotics"
+kind = "personio"
+slug = "fruitcore-robotics-gmbh"
+complete = true
+
+[[employers]]
+name = "Miebach Consulting"
+kind = "recruitee"
+url = "https://miebachconsulting.recruitee.com/api/offers/"
+complete = true
+
+[[employers]]
+name = "Vector Informatik"
+kind = "dlr_rss"   # SAP SuccessFactors RSS on join.vector.com (same format as DLR/MAN/BMW)
+url = "https://join.vector.com/services/rss/job/?locale=de_DE&rows=200&keywords="
+search = ["Werkstudent", "Praktikum", "Working Student"]
+complete = false
+
+[[employers]]
+name = "devAnthro"
+kind = "personio"
+slug = "devanthro"
+complete = true
+
+[[employers]]
+name = "deltaVision"
+kind = "personio"
+slug = "deltavision"
+complete = true
+
+[[employers]]
+name = "Montana"
+kind = "personio"
+slug = "montana"
+complete = true
+
+[[employers]]
+name = "TNG Technology Consulting"
+kind = "personio"
+slug = "tngtech"
+complete = true
+
+[[employers]]
+name = "1KOMMA5°"
+kind = "personio"
+slug = "1komma5grad"
+complete = true
+
+[[employers]]
+name = "SimonsVoss / Allegion"
+kind = "workday"
+url = "https://allegion.wd5.myworkdayjobs.com/wday/cxs/allegion/careers/jobs"
+site = "https://allegion.wd5.myworkdayjobs.com/en-US/careers"
+search = ["Working Student", "Werkstudent", "Intern", "Praktikum"]
+complete = false
+
+[[employers]]
+name = "PlusAI"
+kind = "lever"
+company = "plus-2"
+complete = true
+
+[[employers]]
+name = "comstruct"
+kind = "ashby"
+board = "comstruct"
+complete = true
+
+[[employers]]
+name = "Paradox Cat"
+kind = "greenhouse"
+board = "paradoxcatgmbh"
+complete = true
+
+# ---- medical-device lane. Each feed was
+# probed that day and answered without login. Brainlab, LRE Medical, ImFusion and LivaNova were already here.
+
+[[employers]]
+name = "Dornier MedTech"
+kind = "personio"
+slug = "dornier-medtech"   # site: Weßling (S-Bahn S8)
+complete = true
+
+[[employers]]
+name = "Arthrex"
+kind = "dlr_rss"   # SAP SuccessFactors RSS; the JSON search answers 401. German HQ in München (Freiham)
+url = "https://careers.arthrex.com/services/rss/job/?locale=de_DE&rows=200&keywords="
+search = ["München", "Werkstudent", "Working Student", "Praktikum"]
+strict_titles = true   # many sales, marketing and warehouse roles
+complete = false
+
+[[employers]]
+name = "Getinge"
+kind = "dlr_rss"   # SAP SuccessFactors RSS; Munich-area site (PULSION, Feldkirchen/Aschheim); JSON search answers 401
+url = "https://careers.getinge.com/services/rss/job/?locale=en_US&rows=200&keywords="
+search = ["Munich", "München", "Feldkirchen", "Aschheim", "Working Student", "Werkstudent"]
+strict_titles = true
+complete = false
+
+[[employers]]
+name = "Qwello"
+kind = "lever"
+company = "qwello.eu"
+complete = true
+
+[[employers]]
+name = "Avelion Group"
+kind = "personio"
+slug = "avelion-group"
+complete = true
+
+[[employers]]
+name = "Blackwave"
+kind = "personio"
+slug = "blackwave"
+complete = true

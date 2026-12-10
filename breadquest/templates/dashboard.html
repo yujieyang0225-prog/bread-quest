@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>求职看板</title>
+<style>
+:root{--bg:#fafaf8;--card:#fff;--ink:#1f1f1d;--mute:#6b6a65;--line:#e4e2dc;--chip:#f1efe8;
+--applied:#378ADD;--interview:#1D9E75;--offer:#7F77DD;--rejected:#B4B2A9;--draft:#EF9F27;--other:#D3D1C7;--accent:#185FA5}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1a;--card:#262624;--ink:#ecebe6;--mute:#a3a29c;--line:#3a3a37;--chip:#33332f;
+--rejected:#5F5E5A;--other:#444441;--accent:#85B7EB}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:22px;font-weight:600;margin:0}
+h2{font-size:15px;font-weight:600;margin:0 0 12px}
+.sub{color:var(--mute);font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-size:26px;font-weight:600}
+.tile span{color:var(--mute);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.fstage{display:flex;flex-direction:column;align-items:center;margin:4px 0}
+.fbar{height:26px;border-radius:4px;color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;min-width:28px}
+.flabel{font-size:13px;margin-top:3px}
+.fexit{text-align:center;margin:2px 0 6px}
+.bar{height:20px;border-radius:4px;background:var(--applied)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:12px;border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.rate{display:inline-block;height:8px;border-radius:4px;background:var(--interview);vertical-align:middle;margin-right:6px}
+.small{color:var(--mute);font-size:11px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=search]{flex:1;min-width:200px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:13px}
+.st{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;color:#fff;white-space:nowrap}
+tr.app{cursor:pointer}
+tr.app:hover td{background:var(--chip)}
+tr.detail td{background:var(--bg);padding:14px 16px}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.det h3{font-size:13px;margin:0 0 6px}
+.det ul{margin:0;padding-left:18px}
+.det pre{white-space:pre-wrap;max-height:260px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;margin:0}
+a{color:var(--accent)}
+.tip{position:absolute;z-index:5;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:8px;
+padding:8px 10px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.12);pointer-events:none}
+.tip b{display:block;margin-bottom:4px;font-size:13px}
+.tip ul{margin:0;padding-left:16px}
+#sankey [data-node],#netSankey [data-node]{cursor:pointer}
+#sankey path[data-node]:hover,#netSankey path[data-node]:hover{opacity:.5}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}.grid,.det{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>求职看板</h1>
+<div class="sub" id="gen"></div>
+<div class="tiles" id="tiles"></div>
+<div class="card" id="sankeyCard" style="margin-bottom:12px;position:relative"><h2>申请流向（已投递 → 确认收到 → 面试 → Offer）</h2>
+  <svg id="sankey" width="100%" height="330" role="img" aria-label="申请流向桑基图"></svg><div class="small" id="sankeyNote"></div>
+  <div id="sankeyTip" class="tip" hidden></div></div>
+<div class="card" id="netCard" style="margin-bottom:12px;position:relative" hidden><h2>人脉与内推（联系 → 已连接 → Coffee Chat → 内推 → 面试 → Offer）</h2>
+  <svg id="netSankey" width="100%" height="300" role="img" aria-label="人脉流向桑基图"></svg><div class="small" id="netNote"></div>
+  <div id="netTip" class="tip" hidden></div></div>
+<div class="grid">
+  <div class="card"><h2>每个申请现在在哪</h2><svg id="donut" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="状态分布"></svg><div class="legend" id="donutLegend"></div></div>
+  <div class="card"><h2>每周投递数（按来源）</h2><svg id="weekly" width="100%" height="170" role="img" aria-label="每周投递数"></svg><div class="legend" id="weeklyLegend"></div></div>
+</div>
+<div class="grid">
+  <div class="card"><h2>面试率 × 投递时岗位已发布天数</h2><div id="byAge"></div></div>
+  <div class="card"><h2>面试率 × 岗位来源</h2><div id="bySource"></div></div>
+</div>
+<div class="card">
+  <div class="tools" id="chips"></div>
+  <div class="tools"><input type="search" id="q" placeholder="搜索公司或职位"></div>
+  <table><thead><tr><th>公司</th><th>职位</th><th>状态</th><th>投递日</th><th>fit</th><th>来源</th></tr></thead><tbody id="tbody"></tbody></table>
+</div>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const LABEL = {drafted:"草稿",ready:"待发送",applied:"已投递",interview:"面试中",offer:"Offer",rejected:"被拒",withdrawn:"已撤回",closed:"已关闭"};
+const COLOR = {drafted:"var(--draft)",ready:"var(--draft)",applied:"var(--applied)",interview:"var(--interview)",offer:"var(--offer)",rejected:"var(--rejected)",withdrawn:"var(--other)",closed:"var(--other)"};
+const SENT = ["applied","interview","offer","rejected","withdrawn"];
+const rows = DATA ? DATA.rows : [];
+const sent = rows.filter(r => SENT.includes(r.status));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("gen").textContent = DATA ? `更新于 ${DATA.generated} · 共 ${rows.length} 个申请文件夹` : "没有数据";
+
+const count = f => rows.filter(f).length;
+const tiles = [
+  ["已投递", sent.length],
+  ["等待回复", count(r => r.status === "applied")],
+  ["拿到过面试", sent.filter(r => r.outcome === "interview").length],
+  ["Offer", count(r => r.status === "offer")],
+  ["待你发送", count(r => r.status === "drafted" || r.status === "ready")],
+];
+document.getElementById("tiles").innerHTML = tiles.map(([k, v]) => `<div class="tile"><b>${v}</b><span>${k}</span></div>`).join("");
+
+(function donut(){
+  const order = ["applied","interview","offer","rejected","withdrawn","ready","drafted","closed"];
+  const parts = order.map(s => [s, count(r => r.status === s)]).filter(p => p[1]);
+  const total = parts.reduce((a, p) => a + p[1], 0) || 1;
+  let a0 = -Math.PI / 2, svg = "";
+  for (const [s, n] of parts) {
+    const a1 = a0 + 2 * Math.PI * n / total, large = a1 - a0 > Math.PI ? 1 : 0;
+    const p = (a, r) => [100 + r * Math.cos(a), 100 + r * Math.sin(a)];
+    const [x0, y0] = p(a0, 90), [x1, y1] = p(a1, 90), [x2, y2] = p(a1, 55), [x3, y3] = p(a0, 55);
+    svg += parts.length === 1
+      ? `<circle cx="100" cy="100" r="72.5" fill="none" stroke="${COLOR[s]}" stroke-width="35"/>`
+      : `<path d="M${x0} ${y0}A90 90 0 ${large} 1 ${x1} ${y1}L${x2} ${y2}A55 55 0 ${large} 0 ${x3} ${y3}Z" fill="${COLOR[s]}"><title>${LABEL[s]} ${n}</title></path>`;
+    a0 = a1;
+  }
+  svg += `<text x="100" y="98" text-anchor="middle" font-size="26" font-weight="600" fill="currentColor">${rows.length}</text><text x="100" y="118" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">个申请</text>`;
+  document.getElementById("donut").innerHTML = svg;
+  document.getElementById("donutLegend").innerHTML = parts.map(([s, n]) => `<span><i style="background:${COLOR[s]}"></i>${LABEL[s]} ${n}</span>`).join("");
+})();
+
+function drawSankey(svg, nodes, links, opt){
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const shown = nodes.filter(n => n.n > 0 || n.col === 0);
+  const W = svg.clientWidth || 1100, H = opt.height || 330, top = 16, bottom = 16, nw = 12, gap = 22;
+  const cols = opt.cols || 4, labelW = 250, x0 = 80, colX = c => x0 + c * (W - x0 - labelW - nw) / (cols - 1);
+  const total = opt.total || 1;
+  const maxGaps = Math.max(...[...Array(cols).keys()].map(c => shown.filter(n => n.col === c).length - 1));
+  const k = (H - top - bottom - maxGaps * gap) / total;
+  for (let c = 0; c < cols; c++) {
+    let y = top;
+    for (const n of shown.filter(n => n.col === c)) { n.x = colX(c); n.y = y; n.h = Math.max(n.n * k, n.n ? 2 : 0); y += n.h + gap; n.outY = n.y; n.inY = n.y; }
+  }
+  let paths = "", rects = "", labels = "";
+  for (const [a, b] of links) {
+    const s = byId[a], t = byId[b];
+    if (!t.n || !s.x && s.x !== 0) continue;
+    const h = t.n * k, xs = s.x + nw, xt = t.x, xm = (xs + xt) / 2;
+    const y1 = s.outY, y2 = t.inY;
+    paths += `<path d="M${xs} ${y1}C${xm} ${y1} ${xm} ${y2} ${xt} ${y2}L${xt} ${y2 + h}C${xm} ${y2 + h} ${xm} ${y1 + h} ${xs} ${y1 + h}Z" fill="${t.color}" opacity=".28" data-node="${t.id}" data-from="${s.name}"></path>`;
+    s.outY += h; t.inY += h;
+  }
+  for (const n of shown) {
+    rects += `<rect x="${n.x}" y="${n.y}" width="${nw}" height="${n.h}" fill="${n.color}"/>` +
+             `<rect x="${n.x - 6}" y="${n.y - 2}" width="${n.col === 0 ? nw + 12 : 120}" height="${Math.max(n.h + 4, 40)}" fill="transparent" data-node="${n.id}"/>`;
+    const par = opt.parent ? byId[opt.parent[n.id]] : null;
+    const pct = (n.col ? ` · ${Math.round(100 * n.n / total)}%` : "") +
+                (par && par.n ? ` ｜ ${par.name}的 ${Math.round(100 * n.n / par.n)}%` : "");
+    const lx = n.col === 0 ? n.x - 8 : n.x + nw + 8, anchor = n.col === 0 ? "end" : "start", cy = n.y + n.h / 2;
+    labels += `<text x="${lx}" y="${cy - 3}" text-anchor="${anchor}" font-size="20" font-weight="600" fill="currentColor">${n.n}</text>` +
+              `<text x="${lx}" y="${cy + 15}" text-anchor="${anchor}" font-size="12" fill="currentColor" opacity=".75">${n.name}${pct}</text>`;
+  }
+  svg.innerHTML = paths + labels + rects;
+  const tip = document.getElementById(opt.tip), card = document.getElementById(opt.card);
+  const show = (el, ev) => {
+    const n = byId[el.dataset.node];
+    const head = (el.dataset.from ? `${esc(el.dataset.from)} → ` : "") + `${esc(n.name)} · ${n.n}`;
+    const items = n.rows.map(r => `<li>${esc(opt.item(r))}</li>`).join("");
+    tip.innerHTML = `<b>${head}</b><ul>${items}</ul>`;
+    tip.hidden = false;
+    const box = card.getBoundingClientRect();
+    let x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
+    if (x + tip.offsetWidth > box.width - 8) x = ev.clientX - box.left - tip.offsetWidth - 14;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  };
+  svg.querySelectorAll("[data-node]").forEach(el => {
+    el.addEventListener("mousemove", ev => show(el, ev));
+    el.addEventListener("mouseleave", () => { tip.hidden = true; });
+    el.addEventListener("click", ev => show(el, ev));
+  });
+  return byId;
+}
+
+(function sankey(){
+  // Every sent application flows left to right and ends in exactly one node, so each column adds up to the total.
+  // A rejection is not a receipt: rejected before any confirmation is its own node.
+  const svg = document.getElementById("sankey");
+  if (!sent.length) { svg.outerHTML = '<p class="muted">还没有已投递的申请：投递后运行 app submit，这里会显示流向。</p>'; return; }
+  const offer = r => r.status === "offer";
+  const iv = r => r.outcome === "interview" || offer(r);
+  const conf = r => r.confirmed || iv(r);
+  const out = r => ["rejected", "withdrawn"].includes(r.status);
+  const C = {go: "#378ADD", iv: "#1D9E75", offer: "#7F77DD", rej: "#E24B4A", wait: "#B4B2A9", root: "#888780"};
+  const N = (id, col, name, rows, color) => ({id, col, name, rows, n: rows.length, color});
+  const confirmed = sent.filter(conf), interviewed = sent.filter(iv);
+  const nodes = [
+    N("sent", 0, "已投递", sent, C.root),
+    N("conf", 1, "确认收到", confirmed, C.go),
+    N("rej0", 1, "未确认就被拒", sent.filter(r => !conf(r) && out(r)), C.rej),
+    N("wait0", 1, "还没回音", sent.filter(r => !conf(r) && !out(r)), C.wait),
+    N("iv", 2, "面试", interviewed, C.iv),
+    N("rej1", 2, "确认后被拒", confirmed.filter(r => !iv(r) && out(r)), C.rej),
+    N("wait1", 2, "确认后还在等", confirmed.filter(r => !iv(r) && !out(r)), C.wait),
+    N("offer", 3, "Offer", interviewed.filter(offer), C.offer),
+    N("rej2", 3, "面试后被拒", interviewed.filter(r => !offer(r) && out(r)), C.rej),
+    N("wait2", 3, "面试中", interviewed.filter(r => !offer(r) && !out(r)), C.wait),
+  ];
+  const links = [["sent","conf"],["sent","rej0"],["sent","wait0"],["conf","iv"],["conf","rej1"],["conf","wait1"],
+                 ["iv","offer"],["iv","rej2"],["iv","wait2"]];
+  const byId = drawSankey(svg, nodes, links, {total: sent.length, tip: "sankeyTip", card: "sankeyCard",
+    parent: {iv: "conf", rej1: "conf", wait1: "conf", offer: "iv", rej2: "iv", wait2: "iv"},
+    item: r => `${r.company} · ${r.position}`});
+  const rate = (a, b) => b.n ? `${a.n}/${b.n} = ${Math.round(100 * a.n / b.n)}%` : "—";
+  document.getElementById("sankeyNote").textContent =
+    `逐层转化率：已投递 → 确认收到 ${rate(byId.conf, byId.sent)} · 确认收到 → 面试 ${rate(byId.iv, byId.conf)} · 面试 → Offer ${rate(byId.offer, byId.iv)}。` +
+    "第一个百分比是占全部投递的比例，｜ 后面是占上一步的比例。" +
+    (byId.offer.n ? "" : "还没有 Offer。") + "每个申请只落在一个终点，每一列加起来都是已投递总数；鼠标停在色块上可以看到是哪些公司。";
+})();
+
+(function network(){
+  const contacts = DATA.contacts || [];
+  if (!contacts.length) return;
+  document.getElementById("netCard").hidden = false;
+  const ST = ["request", "connected", "coffee_chat", "referral", "interview", "offer"];
+  const reached = (c, s) => ST.indexOf(c.furthest) >= ST.indexOf(s);
+  const ended = c => ["ignored", "declined", "closed"].includes(c.stage);
+  const C = {go: "#378ADD", chat: "#1D9E75", ref: "#7F77DD", end: "#E24B4A", wait: "#B4B2A9", root: "#888780"};
+  const N = (id, col, name, rows, color) => ({id, col, name, rows, n: rows.length, color});
+  const nodes = [N("req", 0, "联系", contacts, C.root)], links = [];
+  const labels = {connected: "已连接", coffee_chat: "Coffee Chat", referral: "内推", interview: "面试", offer: "Offer"};
+  let prev = "req", prevRows = contacts;
+  ST.slice(1).forEach((s, i) => {
+    const next = prevRows.filter(c => reached(c, s));
+    const stop = prevRows.filter(c => !reached(c, s));
+    const col = i + 1;
+    nodes.push(N(s, col, labels[s], next, s === "referral" ? C.ref : (s === "connected" ? C.go : C.chat)));
+    nodes.push(N(s + "_end", col, "停在这一步 · 结束", stop.filter(ended), C.end));
+    nodes.push(N(s + "_wait", col, "停在这一步 · 进行中", stop.filter(c => !ended(c)), C.wait));
+    links.push([prev, s], [prev, s + "_end"], [prev, s + "_wait"]);
+    prev = s; prevRows = next;
+  });
+  const keep = nodes.filter(n => n.col <= 1 || n.n > 0 || nodes.some(m => m.col === n.col - 1 && m.n > 0 && ST.includes(m.id)));
+  const cols = Math.max(2, ...keep.filter(n => n.n > 0).map(n => n.col)) + 1;
+  const svg = document.getElementById("netSankey");
+  svg.style.height = "300px";
+  const visible = keep.filter(n => n.col < cols);
+  drawSankey(svg, visible, links.filter(([a, b]) => visible.some(n => n.id === b)), {total: contacts.length, tip: "netTip",
+    card: "netCard", height: 300, cols, item: c => `${c.name} · ${c.company} (${c.stage})`});
+  const sentRows = rows.filter(r => SENT.includes(r.status));
+  const ref = sentRows.filter(r => r.referred), non = sentRows.filter(r => !r.referred);
+  const ivr = xs => xs.length ? `${xs.filter(r => r.outcome === "interview" || r.status === "offer").length}/${xs.length} = ${Math.round(100 * xs.filter(r => r.outcome === "interview" || r.status === "offer").length / xs.length)}%` : "—";
+  document.getElementById("netNote").textContent = `面试率：有内推 ${ivr(ref)} · 无内推 ${ivr(non)}。` +
+    "连接请求 14 天没回应自动算结束；鼠标停在色块上可以看到是哪些人。";
+})();
+
+(function weekly(){
+  const svg = document.getElementById("weekly");
+  const wk = d => { const t = new Date(d + "T12:00:00"); const day = (t.getDay() + 6) % 7; t.setDate(t.getDate() - day); return t.toISOString().slice(0, 10); };
+  const srcs = [...new Set(sent.map(r => r.source))].sort();
+  const pal = ["#378ADD","#1D9E75","#7F77DD","#EF9F27","#D4537E","#888780"];
+  const byWeek = {};
+  for (const r of sent) if (r.submitted) { const w = wk(r.submitted); (byWeek[w] ??= {}); byWeek[w][r.source] = (byWeek[w][r.source] || 0) + 1; }
+  const weeks = Object.keys(byWeek).sort();
+  if (!weeks.length) { svg.outerHTML = '<div class="small">还没有带投递日期的申请</div>'; return; }
+  const W = svg.clientWidth || 600, H = 170, pad = 24, bw = Math.min(38, (W - pad) / weeks.length - 8);
+  const max = Math.max(...weeks.map(w => Object.values(byWeek[w]).reduce((a, b) => a + b, 0)));
+  let out = "";
+  weeks.forEach((w, i) => {
+    let y = H - 20; const x = pad + i * ((W - pad) / weeks.length);
+    srcs.forEach((s, j) => { const n = byWeek[w][s] || 0; if (!n) return; const h = (H - 40) * n / max; y -= h;
+      out += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="2" fill="${pal[j % pal.length]}"><title>${w} · ${s}: ${n}</title></rect>`; });
+    const tot = Object.values(byWeek[w]).reduce((a, b) => a + b, 0);
+    out += `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" font-size="11" fill="currentColor">${tot}</text>`;
+    out += `<text x="${x + bw / 2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">${w.slice(5)}</text>`;
+  });
+  svg.innerHTML = out;
+  document.getElementById("weeklyLegend").innerHTML = srcs.map((s, j) => `<span><i style="background:${pal[j % pal.length]}"></i>${esc(s)}</span>`).join("");
+})();
+
+function rateTable(el, key, order){
+  const g = {};
+  for (const r of sent) (g[r[key]] ??= []).push(r);
+  const names = [...(order || []).filter(n => g[n]), ...Object.keys(g).filter(n => !(order || []).includes(n)).sort()];
+  document.getElementById(el).innerHTML = `<table><tr><th>分组</th><th>投递</th><th>面试</th><th>等待</th><th>面试率</th></tr>` +
+    names.map(n => { const a = g[n], iv = a.filter(r => r.outcome === "interview").length, w = a.filter(r => r.outcome === "waiting").length, rt = iv / a.length;
+      return `<tr><td>${esc(n)}${a.length < 10 ? ' <span class="small">样本少</span>' : ""}</td><td class="n">${a.length}</td><td class="n">${iv}</td><td class="n">${w}</td><td><span class="rate" style="width:${Math.max(2, 60 * rt)}px"></span>${Math.round(100 * rt)}%</td></tr>`; }).join("") + "</table>";
+}
+rateTable("byAge", "age_bucket", ["0–3 days","4–7 days","8–14 days","15–30 days","over 30 days","posting date unknown"]);
+rateTable("bySource", "source");
+
+const FILTERS = [["全部", r => true], ["等待回复", r => r.status === "applied"], ["面试", r => r.status === "interview" || r.outcome === "interview"],
+  ["Offer", r => r.status === "offer"], ["被拒 / 撤回", r => ["rejected","withdrawn"].includes(r.status)], ["未发送", r => ["drafted","ready"].includes(r.status)], ["已关闭", r => r.status === "closed"]];
+let filter = 1, open = null;
+const chips = document.getElementById("chips");
+function drawChips(){ chips.innerHTML = FILTERS.map(([k, f], i) => `<button class="chip${i === filter ? " on" : ""}" data-i="${i}">${k} ${rows.filter(f).length}</button>`).join(""); }
+chips.onclick = e => { const b = e.target.closest("button"); if (!b) return; filter = +b.dataset.i; open = null; drawChips(); drawTable(); };
+document.getElementById("q").oninput = () => { open = null; drawTable(); };
+function detail(r){
+  const hist = r.history.map(h => `<li>${esc(h.date)} · ${esc(h.status)} ${h.note ? "· " + esc(h.note) : ""}</li>`).join("") || "<li>无</li>";
+  const mails = r.mails.map(m => `<li>${esc(m.date)} · ${esc(m.cls)} · ${m.view_url ? `<a href="${esc(m.view_url)}" target="_blank">${esc(m.subject)}</a>` : esc(m.subject)}</li>`).join("") || "<li>还没有同步到邮件</li>";
+  const files = r.files.map(f => `<li><a href="${esc(f.href)}">${esc(f.name)}</a></li>`).join("") || "<li>无</li>";
+  return `<div class="det"><div>
+    <h3>岗位</h3><ul>${r.link ? `<li><a href="${esc(r.link)}" target="_blank">招聘页面</a></li>` : ""}<li>文件夹：${esc(r.folder)}</li>
+    ${r.posted ? `<li>发布：${esc(r.posted)}${r.age != null ? `（投递时已发布 ${r.age} 天）` : ""}</li>` : ""}${r.interview_at ? `<li>面试时间：${esc(r.interview_at)}</li>` : ""}</ul>
+    <h3 style="margin-top:12px">进展</h3><ul>${hist}</ul>
+    <h3 style="margin-top:12px">邮件</h3><ul>${mails}</ul>
+    <h3 style="margin-top:12px">文件</h3><ul>${files}</ul></div>
+    <div><h3>JD 存档</h3><pre>${esc(r.jd) || "没有存档"}</pre></div></div>`;
+}
+function drawTable(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const list = rows.filter(FILTERS[filter][1]).filter(r => !q || (r.company + " " + r.position).toLowerCase().includes(q))
+    .sort((a, b) => (b.submitted || b.created || "").localeCompare(a.submitted || a.created || ""));
+  document.getElementById("tbody").innerHTML = list.map((r, i) =>
+    `<tr class="app" data-i="${i}"><td>${esc(r.company)}</td><td>${esc(r.position)}</td><td><span class="st" style="background:${COLOR[r.status] || "var(--other)"}">${LABEL[r.status] || esc(r.status)}</span></td><td>${esc(r.submitted)}</td><td class="n">${esc(r.score)}</td><td class="small">${esc(r.source)}</td></tr>` +
+    (open === i ? `<tr class="detail"><td colspan="6">${detail(r)}</td></tr>` : "")).join("") || `<tr><td colspan="6" class="small">没有符合的申请</td></tr>`;
+  document.querySelectorAll("tr.app").forEach(tr => tr.onclick = () => { const i = +tr.dataset.i; open = open === i ? null : i; drawTable(); });
+}
+drawChips(); drawTable();
+</script>
+</body>
+</html>

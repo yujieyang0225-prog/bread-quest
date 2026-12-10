@@ -1,0 +1,27 @@
+# Where jobs come from. Every source is a public endpoint that needs no login.
+# Copy blocks from breadquest/examples/munich-tech/sources.toml to start; `feeds detect URL` + `feeds add` add employers.
+
+[search]
+area_label = "Your city and commuting area"   # shown in reports
+home = [0.0, 0.0]               # lat, lon of the centre of your search area
+home_names = ["Your City"]      # place names that count as home
+commute_towns = []              # towns you can commute to
+radius_km = 30                  # other places within this radius are kept but flagged "check commute"
+remote_only = false
+fresh_days = 2
+recent_days = 7
+
+# German Federal Employment Agency job search (public API). Remove this block outside Germany.
+[ba]
+endpoint = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs"
+api_key = "jobboerse-jobsuche"
+wo = "Your City"
+umkreis = 30
+size = 100
+queries = ["Werkstudent Software", "Praktikum Software"]
+
+# [[employers]]
+# name = "Example GmbH"
+# kind = "greenhouse"          # recruitee | greenhouse | ashby | personio | lever | workday | smartrecruiters | ...
+# board = "examplegmbh"
+# complete = true

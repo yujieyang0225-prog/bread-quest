@@ -1,0 +1,238 @@
+# Daily search-engine sweep. The daily agent runs `per_day` of these queries with its
+# WebSearch tool, rotating through the list so every query runs every few days. Search results are only
+# leads: each one is verified on the employer's own page before it counts as open.
+#
+# id      stable name, used as the source tag "websearch:<id>" in the registry and the coverage audit
+# group   ats = company job-board systems (finds new companies to add as feeds), board = job boards,
+#         field = open-web searches by field
+# query   the search text
+# domains optional allowed_domains for WebSearch (more reliable than a site: operator)
+
+per_day = 12
+
+[[queries]]
+id = "ats-ashby-ws"
+group = "ats"
+query = "\"Working Student\" OR Werkstudent Munich"
+domains = ["jobs.ashbyhq.com"]
+
+[[queries]]
+id = "ats-ashby-intern"
+group = "ats"
+query = "Intern OR Internship Munich Germany"
+domains = ["jobs.ashbyhq.com"]
+
+[[queries]]
+id = "ats-greenhouse-ws"
+group = "ats"
+query = "\"Working Student\" OR Werkstudent Munich"
+domains = ["job-boards.greenhouse.io", "boards.greenhouse.io", "job-boards.eu.greenhouse.io"]
+
+[[queries]]
+id = "ats-greenhouse-intern"
+group = "ats"
+query = "Internship Munich engineering"
+domains = ["job-boards.greenhouse.io", "boards.greenhouse.io", "job-boards.eu.greenhouse.io"]
+
+[[queries]]
+id = "ats-lever"
+group = "ats"
+query = "\"Working Student\" OR Werkstudent OR Intern Munich"
+domains = ["jobs.lever.co", "jobs.eu.lever.co"]
+
+[[queries]]
+id = "ats-personio-ws"
+group = "ats"
+query = "Werkstudent München Software OR Embedded OR Robotik"
+domains = ["jobs.personio.de", "jobs.personio.com"]
+
+[[queries]]
+id = "ats-personio-intern"
+group = "ats"
+query = "Praktikum München Engineering OR Informatik OR Elektrotechnik"
+domains = ["jobs.personio.de", "jobs.personio.com"]
+
+[[queries]]
+id = "ats-smartrecruiters"
+group = "ats"
+query = "Werkstudent OR \"Working Student\" München"
+domains = ["jobs.smartrecruiters.com"]
+
+[[queries]]
+id = "ats-workday"
+group = "ats"
+query = "\"Working Student\" OR Werkstudent Munich"
+domains = ["myworkdayjobs.com"]
+
+[[queries]]
+id = "ats-recruitee"
+group = "ats"
+query = "Werkstudent OR \"Working Student\" München"
+domains = ["recruitee.com"]
+
+[[queries]]
+id = "ats-join"
+group = "ats"
+query = "Werkstudent München Software OR Embedded OR KI"
+domains = ["join.com"]
+
+[[queries]]
+id = "board-linkedin-embedded"
+group = "board"
+query = "Werkstudent Embedded München"
+domains = ["linkedin.com"]
+
+[[queries]]
+id = "board-linkedin-robotics"
+group = "board"
+query = "\"Working Student\" Robotics Munich"
+domains = ["linkedin.com"]
+
+[[queries]]
+id = "board-linkedin-ai"
+group = "board"
+query = "\"Working Student\" \"Machine Learning\" OR AI Munich"
+domains = ["linkedin.com"]
+
+[[queries]]
+id = "board-linkedin-intern"
+group = "board"
+query = "Internship \"Computer Vision\" OR Perception OR Robotics Munich"
+domains = ["linkedin.com"]
+
+[[queries]]
+id = "board-stepstone-embedded"
+group = "board"
+query = "Werkstudent Embedded Software München"
+domains = ["stepstone.de"]
+
+[[queries]]
+id = "board-stepstone-python"
+group = "board"
+query = "Werkstudent Python Software München"
+domains = ["stepstone.de"]
+
+[[queries]]
+id = "board-stepstone-intern"
+group = "board"
+query = "Praktikum Robotik OR Automatisierung München"
+domains = ["stepstone.de"]
+
+[[queries]]
+id = "board-indeed-ee"
+group = "board"
+query = "Werkstudent Elektrotechnik München"
+domains = ["de.indeed.com"]
+
+[[queries]]
+id = "board-indeed-ai"
+group = "board"
+query = "\"Working Student\" AI OR \"Data Science\" Munich"
+domains = ["de.indeed.com"]
+
+[[queries]]
+id = "board-jobteaser"
+group = "board"
+query = "Werkstudent München Engineering"
+domains = ["jobteaser.com"]
+
+[[queries]]
+id = "board-stellenwerk"
+group = "board"
+query = "Werkstudent Informatik OR Elektrotechnik München"
+domains = ["stellenwerk.de"]
+
+[[queries]]
+id = "board-jobvector"
+group = "board"
+query = "Werkstudent München Software OR Elektrotechnik"
+domains = ["jobvector.de"]
+
+[[queries]]
+id = "board-glassdoor"
+group = "board"
+query = "Werkstudent Embedded OR Robotik München"
+domains = ["glassdoor.de"]
+
+[[queries]]
+id = "field-semiconductor"
+group = "field"
+query = "Werkstudent Halbleiter OR Chip OR \"Analog Design\" München"
+
+[[queries]]
+id = "field-autonomous"
+group = "field"
+query = "\"Working Student\" \"Autonomous Driving\" OR ADAS Munich"
+
+[[queries]]
+id = "field-medtech"
+group = "field"
+query = "Werkstudent Medizintechnik Software München"
+
+[[queries]]
+id = "field-signal"
+group = "field"
+query = "\"Working Student\" \"Signal Processing\" OR Regelungstechnik Munich"
+
+[[queries]]
+id = "field-robotics-garching"
+group = "field"
+query = "Werkstudent Robotik Garching OR München"
+
+[[queries]]
+id = "field-south"
+group = "field"
+query = "Werkstudent Embedded Ottobrunn OR Taufkirchen OR Unterhaching OR Neubiberg"
+
+[[queries]]
+id = "field-west"
+group = "field"
+query = "Werkstudent Software Gilching OR Oberpfaffenhofen OR Weßling OR Germering"
+
+[[queries]]
+id = "field-perception"
+group = "field"
+query = "\"Working Student\" Perception OR \"Computer Vision\" Munich"
+
+[[queries]]
+id = "field-neuro"
+group = "field"
+query = "Werkstudent Neurotechnologie OR Neuroengineering OR BCI München"
+
+[[queries]]
+id = "field-aerospace"
+group = "field"
+query = "Werkstudent Raumfahrt OR Luftfahrt Software München"
+
+[[queries]]
+id = "field-startup"
+group = "field"
+query = "Munich startup \"Working Student\" robotics OR hardware OR embedded"
+
+[[queries]]
+id = "field-research"
+group = "field"
+query = "studentische Hilfskraft Robotik OR Embedded München TUM"
+
+# ---- medical-device lane. Employers without a public feed (ZEISS Meditec Munich,
+# PARI Starnberg, Smith+Nephew, Dynamic Biosensors, Medphoton, iThera Medical) are reached through these.
+
+[[queries]]
+id = "field-medtech-embedded"
+group = "field"
+query = "Werkstudent Medizintechnik Embedded OR Elektronik OR Sensorik München"
+
+[[queries]]
+id = "field-medtech-test"
+group = "field"
+query = "Werkstudent Medizintechnik Verifikation OR Validierung OR Test München"
+
+[[queries]]
+id = "field-medtech-en"
+group = "field"
+query = "\"Working Student\" \"medical device\" OR medtech Munich"
+
+[[queries]]
+id = "field-medtech-companies"
+group = "field"
+query = "Werkstudent ZEISS Meditec OR PARI Starnberg OR iThera Medical OR Medphoton München"

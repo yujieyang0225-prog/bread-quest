@@ -1,0 +1,24 @@
+[project]
+name = "bread-quest"
+version = "0.1.0"
+description = "Evidence-first job search for early-career candidates, driven by any AI agent; it never applies or sends anything for you."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+breadquest = "breadquest.cli:main"
+
+[tool.setuptools]
+packages = ["breadquest", "breadquest.cv"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+breadquest = ["templates/*.html", "templates/*.json", "templates/workspace/**/*", "examples/**/*", "cv/*.tex"]
+
+[project.urls]
+Homepage = "https://github.com/yujieyang0225-prog/bread-quest"

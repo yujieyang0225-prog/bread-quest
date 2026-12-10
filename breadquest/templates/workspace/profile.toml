@@ -1,0 +1,35 @@
+# Your job search. Everything personal lives in this workspace folder, never in the code.
+# Fill in [candidate] first; your AI assistant fills the rest with you when you say "onboard me".
+
+[candidate]
+name = "Your Name"              # as on your CV
+email = "you@example.com"       # checked to be extractable from every PDF (ATS)
+file_name = "Your Name"         # files sent to employers: "CV_<file_name>.pdf"
+languages = ["English"]         # with level, e.g. "German (B2)"; decides German vs English documents
+
+# What kind of role. Where you look (city, commute towns, radius) is set in config/sources.toml [search].
+[search]
+# Role types to look for: working_student, internship, research_assistant, entry_level
+categories = ["working_student", "internship"]
+max_hours_per_week = 20         # read by your AI when it checks job descriptions
+start = "as soon as possible"   # when you can start
+
+[cv]
+interests = ""                  # one line, long CV only
+first_sections = ["Profile", "Education"]
+one_page_keep = []              # bullet IDs for the general one-page CV; empty = all
+one_page_skills = []            # Skills rows on the general one-page CV; empty = all
+general_exclude = []            # bullet IDs kept out of general CVs
+known_names = []                # short names every recruiter in your field knows (e.g. your university)
+
+# Project names that were renamed: old → new. `app check` flags the old name.
+[retired_names]
+
+# Uncomment to use an existing folder layout instead of the defaults.
+# [paths]
+# applications = "applications"
+# master_cv = "resume/master.md"
+# evidence = ["evidence"]
+
+[ui]
+language = "en"        # dashboard text: en or zh

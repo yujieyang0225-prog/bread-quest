@@ -1,0 +1,6 @@
+# Job-platform list pages your AI reads in the browser with a session you signed in to yourself.
+# Never signs in, never types a password; a login wall is logged as a coverage gap.
+# [[searches]]
+# id = "platform-linkedin"
+# platform = "linkedin"
+# url = "https://www.linkedin.com/jobs/search/?keywords=working%20student&location=Your%20City&f_TPR=r259200"

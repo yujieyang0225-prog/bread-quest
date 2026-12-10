@@ -1,0 +1,21 @@
+% Preamble of the long CV (python3 -m breadquest cv long). Edit the markdown source, not generated .tex files.
+\documentclass[10pt]{article}
+\usepackage[a4paper,top=10mm,bottom=11mm,left=13mm,right=13mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,SmallCapsFont=lmromancaps10-regular,Ligatures={TeX,NoCommon},SmallCapsFeatures={Ligatures={TeX,NoCommon}}]  %% ATS: no ff/fi ligatures in the text layer
+\usepackage{needspace}
+\usepackage{enumitem,tabularx,array,titlesec}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\frenchspacing
+\titleformat{\section}{\large\scshape\raggedright}{}{0pt}{}[\vspace{-6pt}\rule{\textwidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\makeatletter
+\newcommand{\cvbullet}[1]{\item #1\par\edef\cv@n{\the\prevgraf}\typeout{BULLETLINES:\cv@n:}}
+\makeatother
+\newcommand{\cventry}[3]{\textbf{#1}\hfill{\small #2}\par\ifx&#3&\else{\small\itshape #3}\par\fi\vspace{1pt}}
+\setlist[itemize]{leftmargin=12pt,itemsep=0pt,topsep=1pt,parsep=0pt,label=\small$\bullet$}
+
+
+\begin{document}
