@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="800" viewBox="0 0 680 800" role="img" aria-label="How Bread Quest works: set up once, then find, choose, tailor, send, track, every day">
+<title>How Bread Quest works: set up once, then find, choose, tailor, send, track, every day</title>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bg { fill: #FFFFFF; stroke: #D0D7DE; }
+.ink { fill: #1F2328; }
+.muted { fill: #59636E; }
+.line { stroke: #8C959F; fill: none; }
+.head { fill: #8C959F; }
+.row { fill: #F6F8FA; }
+.on { fill: #FFFFFF; }
+
+.you-card { fill: #C77D12; fill-opacity: .09; stroke: #C77D12; }
+.you-pill { fill: #C77D12; }
+.you-dot { fill: #C77D12; }
+.you-ink { fill: #C77D12; }
+.ai-card { fill: #6C63C7; fill-opacity: .09; stroke: #6C63C7; }
+.ai-pill { fill: #6C63C7; }
+.ai-dot { fill: #6C63C7; }
+.ai-ink { fill: #6C63C7; }
+.tool-card { fill: #1F8A76; fill-opacity: .09; stroke: #1F8A76; }
+.tool-pill { fill: #1F8A76; }
+.tool-dot { fill: #1F8A76; }
+.tool-ink { fill: #1F8A76; }
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0D1117; stroke: #30363D; }
+  .ink { fill: #E6EDF3; }
+  .muted { fill: #9198A1; }
+  .line { stroke: #6E7681; }
+  .head { fill: #6E7681; }
+  .row { fill: #161B22; }
+  .on { fill: #0D1117; }
+  .you-card { fill: #E8A33D; fill-opacity: .14; stroke: #E8A33D; }
+  .you-pill, .you-dot { fill: #E8A33D; }
+  .you-ink { fill: #E8A33D; }
+  .ai-card { fill: #9D97F0; fill-opacity: .14; stroke: #9D97F0; }
+  .ai-pill, .ai-dot { fill: #9D97F0; }
+  .ai-ink { fill: #9D97F0; }
+  .tool-card { fill: #3FB39E; fill-opacity: .14; stroke: #3FB39E; }
+  .tool-pill, .tool-dot { fill: #3FB39E; }
+  .tool-ink { fill: #3FB39E; }
+}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="679" height="799" rx="14"/>
+<text x="76" y="39" font-size="14" font-weight="400" text-anchor="start" class="muted" >Who does it:</text>
+<rect class="you-pill" x="168" y="23" width="42" height="22" rx="11"/>
+<text x="189.0" y="38.5" font-size="13" font-weight="600" text-anchor="middle" class="on">You</text>
+<rect class="ai-pill" x="218" y="23" width="74" height="22" rx="11"/>
+<text x="255.0" y="38.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Your AI</text>
+<rect class="tool-pill" x="300" y="23" width="107" height="22" rx="11"/>
+<text x="353.5" y="38.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Bread Quest</text>
+<rect class="you-card" x="76" y="64" width="580" height="96" rx="12" stroke-width="1.5"/>
+<circle class="you-dot" cx="106" cy="94" r="15"/>
+<text x="106" y="100" font-size="16" font-weight="700" text-anchor="middle" class="on" >0</text>
+<text x="132" y="100" font-size="20" font-weight="700" class="ink">Set up<tspan dx="10" font-size="15" font-weight="400" class="muted">once</tspan></text>
+<rect class="ai-pill" x="566" y="83" width="74" height="22" rx="11"/>
+<text x="603.0" y="98.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Your AI</text>
+<rect class="you-pill" x="518" y="83" width="42" height="22" rx="11"/>
+<text x="539.0" y="98.5" font-size="13" font-weight="600" text-anchor="middle" class="on">You</text>
+<text x="132" y="128" font-size="16" font-weight="400" text-anchor="start" class="muted" >An interview turns your experience into confirmed facts,</text>
+<text x="132" y="149" font-size="16" font-weight="400" text-anchor="start" class="muted" >then into a master CV where every line cites one.</text>
+<line class="line" x1="366.0" y1="160" x2="366.0" y2="179" stroke-width="2"/>
+<path class="head" d="M360.0,177 L372.0,177 L366.0,186 Z"/>
+<rect class="tool-card" x="76" y="186" width="580" height="96" rx="12" stroke-width="1.5"/>
+<circle class="tool-dot" cx="106" cy="216" r="15"/>
+<text x="106" y="222" font-size="16" font-weight="700" text-anchor="middle" class="on" >1</text>
+<text x="132" y="222" font-size="20" font-weight="700" class="ink">Find<tspan dx="10" font-size="15" font-weight="400" class="muted">every morning</tspan></text>
+<rect class="ai-pill" x="566" y="205" width="74" height="22" rx="11"/>
+<text x="603.0" y="220.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Your AI</text>
+<rect class="tool-pill" x="453" y="205" width="107" height="22" rx="11"/>
+<text x="506.5" y="220.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Bread Quest</text>
+<text x="132" y="250" font-size="16" font-weight="400" text-anchor="start" class="muted" >Job feeds, web searches and job boards. Each new role is</text>
+<text x="132" y="271" font-size="16" font-weight="400" text-anchor="start" class="muted" >opened, checked and scored against your facts.</text>
+<line class="line" x1="366.0" y1="282" x2="366.0" y2="301" stroke-width="2"/>
+<path class="head" d="M360.0,299 L372.0,299 L366.0,308 Z"/>
+<rect class="you-card" x="76" y="308" width="580" height="96" rx="12" stroke-width="1.5"/>
+<circle class="you-dot" cx="106" cy="338" r="15"/>
+<text x="106" y="344" font-size="16" font-weight="700" text-anchor="middle" class="on" >2</text>
+<text x="132" y="344" font-size="20" font-weight="700" class="ink">Choose<tspan dx="10" font-size="15" font-weight="400" class="muted">2 minutes</tspan></text>
+<rect class="you-pill" x="598" y="327" width="42" height="22" rx="11"/>
+<text x="619.0" y="342.5" font-size="13" font-weight="600" text-anchor="middle" class="on">You</text>
+<text x="132" y="372" font-size="16" font-weight="400" text-anchor="start" class="muted" >A short table of the best new roles. You answer “1, 3”.</text>
+<text x="132" y="393" font-size="16" font-weight="400" text-anchor="start" class="muted" >Only those get an application folder.</text>
+<line class="line" x1="366.0" y1="404" x2="366.0" y2="423" stroke-width="2"/>
+<path class="head" d="M360.0,421 L372.0,421 L366.0,430 Z"/>
+<rect class="ai-card" x="76" y="430" width="580" height="96" rx="12" stroke-width="1.5"/>
+<circle class="ai-dot" cx="106" cy="460" r="15"/>
+<text x="106" y="466" font-size="16" font-weight="700" text-anchor="middle" class="on" >3</text>
+<text x="132" y="466" font-size="20" font-weight="700" class="ink">Tailor<tspan dx="10" font-size="15" font-weight="400" class="muted">per application</tspan></text>
+<rect class="tool-pill" x="533" y="449" width="107" height="22" rx="11"/>
+<text x="586.5" y="464.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Bread Quest</text>
+<rect class="you-pill" x="485" y="449" width="42" height="22" rx="11"/>
+<text x="506.0" y="464.5" font-size="13" font-weight="600" text-anchor="middle" class="on">You</text>
+<rect class="ai-pill" x="405" y="449" width="74" height="22" rx="11"/>
+<text x="442.0" y="464.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Your AI</text>
+<text x="132" y="494" font-size="16" font-weight="400" text-anchor="start" class="muted" >Hiring-manager review, numbered CV changes you accept</text>
+<text x="132" y="515" font-size="16" font-weight="400" text-anchor="start" class="muted" >or reject, a short letter, then 15+ automatic checks.</text>
+<line class="line" x1="366.0" y1="526" x2="366.0" y2="545" stroke-width="2"/>
+<path class="head" d="M360.0,543 L372.0,543 L366.0,552 Z"/>
+<rect class="you-card" x="76" y="552" width="580" height="96" rx="12" stroke-width="1.5"/>
+<circle class="you-dot" cx="106" cy="582" r="15"/>
+<text x="106" y="588" font-size="16" font-weight="700" text-anchor="middle" class="on" >4</text>
+<text x="132" y="588" font-size="20" font-weight="700" class="ink">Send<tspan dx="10" font-size="15" font-weight="400" class="muted">by you</tspan></text>
+<rect class="tool-pill" x="533" y="571" width="107" height="22" rx="11"/>
+<text x="586.5" y="586.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Bread Quest</text>
+<rect class="you-pill" x="485" y="571" width="42" height="22" rx="11"/>
+<text x="506.0" y="586.5" font-size="13" font-weight="600" text-anchor="middle" class="on">You</text>
+<text x="132" y="616" font-size="16" font-weight="400" text-anchor="start" class="muted" >You apply on the employer&#x27;s site. Bread Quest keeps</text>
+<text x="132" y="637" font-size="16" font-weight="400" text-anchor="start" class="muted" >a frozen copy of exactly what you sent.</text>
+<line class="line" x1="366.0" y1="648" x2="366.0" y2="667" stroke-width="2"/>
+<path class="head" d="M360.0,665 L372.0,665 L366.0,674 Z"/>
+<rect class="tool-card" x="76" y="674" width="580" height="96" rx="12" stroke-width="1.5"/>
+<circle class="tool-dot" cx="106" cy="704" r="15"/>
+<text x="106" y="710" font-size="16" font-weight="700" text-anchor="middle" class="on" >5</text>
+<text x="132" y="710" font-size="20" font-weight="700" class="ink">Track and learn<tspan dx="10" font-size="15" font-weight="400" class="muted">ongoing</tspan></text>
+<rect class="ai-pill" x="566" y="693" width="74" height="22" rx="11"/>
+<text x="603.0" y="708.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Your AI</text>
+<rect class="tool-pill" x="453" y="693" width="107" height="22" rx="11"/>
+<text x="506.5" y="708.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Bread Quest</text>
+<text x="132" y="738" font-size="16" font-weight="400" text-anchor="start" class="muted" >Employer mail matched to applications, follow-ups,</text>
+<text x="132" y="759" font-size="16" font-weight="400" text-anchor="start" class="muted" >interview prep, and a dashboard of what works.</text>
+<path class="line" d="M76,722.0 H42 V234.0 H68" stroke-width="2" stroke-dasharray="5 5"/>
+<path class="head" d="M67,228.0 L76,234.0 L67,240.0 Z"/>
+<text x="32" y="478.0" font-size="14" class="muted" text-anchor="middle" transform="rotate(-90 32 478.0)">next morning</text>
+</svg>

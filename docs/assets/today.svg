@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="641" viewBox="0 0 760 641" role="img" aria-label="A morning with Bread Quest: you ask for today&#x27;s jobs, pick two, and get two folders">
+<title>A morning with Bread Quest: you ask for today&#x27;s jobs, pick two, and get two folders</title>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bg { fill: #FFFFFF; stroke: #D0D7DE; }
+.ink { fill: #1F2328; }
+.muted { fill: #59636E; }
+.line { stroke: #8C959F; fill: none; }
+.head { fill: #8C959F; }
+.row { fill: #F6F8FA; }
+.on { fill: #FFFFFF; }
+
+.you-card { fill: #C77D12; fill-opacity: .09; stroke: #C77D12; }
+.you-pill { fill: #C77D12; }
+.you-dot { fill: #C77D12; }
+.you-ink { fill: #C77D12; }
+.ai-card { fill: #6C63C7; fill-opacity: .09; stroke: #6C63C7; }
+.ai-pill { fill: #6C63C7; }
+.ai-dot { fill: #6C63C7; }
+.ai-ink { fill: #6C63C7; }
+.tool-card { fill: #1F8A76; fill-opacity: .09; stroke: #1F8A76; }
+.tool-pill { fill: #1F8A76; }
+.tool-dot { fill: #1F8A76; }
+.tool-ink { fill: #1F8A76; }
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0D1117; stroke: #30363D; }
+  .ink { fill: #E6EDF3; }
+  .muted { fill: #9198A1; }
+  .line { stroke: #6E7681; }
+  .head { fill: #6E7681; }
+  .row { fill: #161B22; }
+  .on { fill: #0D1117; }
+  .you-card { fill: #E8A33D; fill-opacity: .14; stroke: #E8A33D; }
+  .you-pill, .you-dot { fill: #E8A33D; }
+  .you-ink { fill: #E8A33D; }
+  .ai-card { fill: #9D97F0; fill-opacity: .14; stroke: #9D97F0; }
+  .ai-pill, .ai-dot { fill: #9D97F0; }
+  .ai-ink { fill: #9D97F0; }
+  .tool-card { fill: #3FB39E; fill-opacity: .14; stroke: #3FB39E; }
+  .tool-pill, .tool-dot { fill: #3FB39E; }
+  .tool-ink { fill: #3FB39E; }
+}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="759" height="640" rx="14"/>
+<text x="24" y="39" font-size="14" font-weight="400" text-anchor="start" class="muted" >Who does it:</text>
+<rect class="you-pill" x="116" y="23" width="42" height="22" rx="11"/>
+<text x="137.0" y="38.5" font-size="13" font-weight="600" text-anchor="middle" class="on">You</text>
+<rect class="ai-pill" x="166" y="23" width="74" height="22" rx="11"/>
+<text x="203.0" y="38.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Your AI</text>
+<rect class="tool-pill" x="248" y="23" width="107" height="22" rx="11"/>
+<text x="301.5" y="38.5" font-size="13" font-weight="600" text-anchor="middle" class="on">Bread Quest</text>
+<rect class="you-card" x="557.2" y="62" width="178.8" height="41" rx="12" stroke-width="1.2"/>
+<text x="573.2" y="89" font-size="16" font-weight="400" text-anchor="start" class="ink" >show today&#x27;s jobs</text>
+<rect class="ai-card" x="24" y="117" width="649.2" height="64" rx="12" stroke-width="1.2"/>
+<text x="40" y="144" font-size="16" font-weight="400" text-anchor="start" class="ink" >Mail first: Acme Robotics invited you to an interview on Thursday, 14:00.</text>
+<text x="40" y="167" font-size="16" font-weight="400" text-anchor="start" class="ink" >Shall I record it and add it to the follow-ups?</text>
+<rect class="you-card" x="674.8" y="195" width="61.2" height="41" rx="12" stroke-width="1.2"/>
+<text x="690.8" y="222" font-size="16" font-weight="400" text-anchor="start" class="ink" >yes</text>
+<rect class="tool-card" x="24" y="250" width="712" height="218" rx="12" stroke-width="1.2"/>
+<text x="40" y="276" font-size="14" font-weight="400" text-anchor="start" class="muted" >12 new roles since yesterday · best 5 · python3 -m breadquest today list</text>
+<text x="40" y="306" font-size="14" font-weight="600" text-anchor="start" class="muted" >#</text>
+<text x="66" y="306" font-size="14" font-weight="600" text-anchor="start" class="muted" >Role</text>
+<text x="360" y="306" font-size="14" font-weight="600" text-anchor="start" class="muted" >Company</text>
+<text x="548" y="306" font-size="14" font-weight="600" text-anchor="start" class="muted" >Fit</text>
+<text x="604" y="306" font-size="14" font-weight="600" text-anchor="start" class="muted" >Posted</text>
+<text x="676" y="306" font-size="14" font-weight="600" text-anchor="start" class="muted" >Docs</text>
+<rect class="row" x="32" y="316" width="696" height="28" rx="5"/>
+<text x="40" y="336" font-size="15" font-weight="400" text-anchor="start" class="ink" >1</text>
+<text x="66" y="336" font-size="15" font-weight="400" text-anchor="start" class="ink" >Working Student Embedded Software</text>
+<text x="360" y="336" font-size="15" font-weight="400" text-anchor="start" class="ink" >Acme Robotics</text>
+<text x="548" y="336" font-size="15" font-weight="600" text-anchor="start" class="ink" >82</text>
+<text x="604" y="336" font-size="15" font-weight="400" text-anchor="start" class="ink" >today</text>
+<text x="676" y="336" font-size="15" font-weight="400" text-anchor="start" class="ink" >EN</text>
+<text x="40" y="366" font-size="15" font-weight="400" text-anchor="start" class="ink" >2</text>
+<text x="66" y="366" font-size="15" font-weight="400" text-anchor="start" class="ink" >Internship Computer Vision</text>
+<text x="360" y="366" font-size="15" font-weight="400" text-anchor="start" class="ink" >Initech AI</text>
+<text x="548" y="366" font-size="15" font-weight="600" text-anchor="start" class="ink" >76</text>
+<text x="604" y="366" font-size="15" font-weight="400" text-anchor="start" class="ink" >1 day</text>
+<text x="676" y="366" font-size="15" font-weight="400" text-anchor="start" class="ink" >MIXED</text>
+<rect class="row" x="32" y="376" width="696" height="28" rx="5"/>
+<text x="40" y="396" font-size="15" font-weight="400" text-anchor="start" class="ink" >3</text>
+<text x="66" y="396" font-size="15" font-weight="400" text-anchor="start" class="ink" >Working Student Test Automation</text>
+<text x="360" y="396" font-size="15" font-weight="400" text-anchor="start" class="ink" >Northwind Sensors</text>
+<text x="548" y="396" font-size="15" font-weight="600" text-anchor="start" class="ink" >71</text>
+<text x="604" y="396" font-size="15" font-weight="400" text-anchor="start" class="ink" >today</text>
+<text x="676" y="396" font-size="15" font-weight="400" text-anchor="start" class="ink" >DE</text>
+<text x="40" y="426" font-size="15" font-weight="400" text-anchor="start" class="ink" >4</text>
+<text x="66" y="426" font-size="15" font-weight="400" text-anchor="start" class="ink" >Internship Control Systems</text>
+<text x="360" y="426" font-size="15" font-weight="400" text-anchor="start" class="ink" >Globex Mobility</text>
+<text x="548" y="426" font-size="15" font-weight="600" text-anchor="start" class="ink" >64</text>
+<text x="604" y="426" font-size="15" font-weight="400" text-anchor="start" class="ink" >3 days</text>
+<text x="676" y="426" font-size="15" font-weight="400" text-anchor="start" class="ink" >DE</text>
+<rect class="row" x="32" y="436" width="696" height="28" rx="5"/>
+<text x="40" y="456" font-size="15" font-weight="400" text-anchor="start" class="ink" >5</text>
+<text x="66" y="456" font-size="15" font-weight="400" text-anchor="start" class="ink" >Working Student ML Tooling</text>
+<text x="360" y="456" font-size="15" font-weight="400" text-anchor="start" class="ink" >Hooli Cloud</text>
+<text x="548" y="456" font-size="15" font-weight="600" text-anchor="start" class="ink" >58</text>
+<text x="604" y="456" font-size="15" font-weight="400" text-anchor="start" class="ink" >today</text>
+<text x="676" y="456" font-size="15" font-weight="400" text-anchor="start" class="ink" >EN</text>
+<rect class="you-card" x="666.4" y="482" width="69.6" height="41" rx="12" stroke-width="1.2"/>
+<text x="682.4" y="509" font-size="16" font-weight="400" text-anchor="start" class="ink" >1, 3</text>
+<rect class="ai-card" x="24" y="537" width="691.2" height="64" rx="12" stroke-width="1.2"/>
+<text x="40" y="564" font-size="16" font-weight="400" text-anchor="start" class="ink" >Created 2 application folders (Acme Robotics in English, Northwind in German).</text>
+<text x="40" y="587" font-size="16" font-weight="400" text-anchor="start" class="ink" >Next: the hiring-manager review for #1. Start now?</text>
+<text x="736" y="623" font-size="13" font-weight="400" text-anchor="end" class="muted" >made-up example</text>
+</svg>
